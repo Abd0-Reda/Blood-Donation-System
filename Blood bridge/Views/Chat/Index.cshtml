@@ -1,0 +1,82 @@
+@model ChatPageViewModel
+@{
+    ViewData["Title"] = T("AI Assistant");
+    Layout = "_Layout";
+}
+<div class="bb-chat-page" id="bbChatPage" data-role="@Model.RoleKey" data-user-name="@Model.UserName" data-is-ar="@(Model.IsArabic ? "true" : "false")">
+    @Html.AntiForgeryToken()
+    <aside class="bb-chat-history" id="bbChatHistory">
+        <div class="bb-chat-history-head">
+            <div class="bb-chat-brand-mini"><img src="~/img/emblem.png" alt="Blood Bridge" /><span>Blood Bridge <small>AI</small></span></div>
+            <button type="button" class="btn btn-danger bb-new-chat" id="bbNewChat"><i class="bi bi-plus-lg"></i> @T("New chat")</button>
+        </div>
+        <div class="bb-history-label">@T("Recent conversations")</div>
+        <div class="bb-history-list" id="bbConversationList" aria-live="polite">
+            <div class="bb-history-loading">@T("Loading conversations…")</div>
+        </div>
+        <div class="bb-chat-history-foot"><i class="bi bi-shield-check"></i> @T("Your conversations are private to your account.")</div>
+    </aside>
+
+    <section class="bb-chat-main">
+        <header class="bb-chat-mobile-head">
+            <button type="button" class="btn btn-light" id="bbHistoryToggle" aria-label="@T("Toggle conversation history")"><i class="bi bi-layout-sidebar"></i></button>
+            <div><strong>Blood Bridge AI</strong>@*<small>@Model.RoleName</small>*@</div>
+            <button type="button" class="btn btn-light" id="bbMobileNew" aria-label="@T("New chat")"><i class="bi bi-plus-lg"></i></button>
+        </header>
+        <div class="bb-chat-scroll" id="bbChatScroll">
+            <div class="bb-chat-welcome" id="bbChatWelcome">
+                <div class="bb-chat-welcome-logo"><img src="~/img/logo-full.png" alt="Blood Bridge" /></div>
+                <div class="bb-ai-pill"><i class="bi bi-stars"></i> @T("Your Blood Bridge assistant")</div>
+                <h1>@(Model.IsArabic ? $"أهلاً يا {Model.UserName}، عامل إيه؟" : $"Hi {Model.UserName}, how are you?")</h1>
+                <p>@(Model.IsArabic ? "أنا مساعد Blood Bridge الذكي. أقدر أساعدك في المعلومات المتعلقة بالتبرع بالدم واستخدام المنصة." : "I'm your Blood Bridge AI assistant. I can help with blood donation information and using the platform.")</p>
+                <div class="bb-chat-suggestions" id="bbChatSuggestions">
+                    @if (Model.RoleKey == Roles.Donor)
+                    {
+                        <button type="button" data-prompt="@(Model.IsArabic ? "ما شروط التبرع بالدم؟" : "What are the blood donation eligibility requirements?")"><i class="bi bi-heart-pulse"></i><span>@T("Donation eligibility")</span></button>
+                        <button type="button" data-prompt="@(Model.IsArabic ? "إزاي أعرف أقرب مستشفى؟" : "How can I find nearby hospitals?")"><i class="bi bi-geo-alt"></i><span>@T("Nearby hospitals")</span></button>
+                        <button type="button" data-prompt="@(Model.IsArabic ? "إيه اللي أعمله قبل التبرع؟" : "How should I prepare for donation?")"><i class="bi bi-clipboard-check"></i><span>@T("Before donating")</span></button>
+                    }
+                    else if (Model.RoleKey == Roles.Staff || Model.RoleKey == Roles.Manager)
+                    {
+                        <button type="button" data-prompt="@(Model.IsArabic ? "اشرح لي خطوات إدارة مخزون الدم بأمان." : "Explain the safe blood inventory workflow.")"><i class="bi bi-droplet-half"></i><span>@T("Blood inventory")</span></button>
+                        <button type="button" data-prompt="@(Model.IsArabic ? "ما الفرق بين طلب الدم وطلب نقل الدم؟" : "What is the difference between a blood request and a transfer request?")"><i class="bi bi-arrow-left-right"></i><span>@T("Requests & transfers")</span></button>
+                    }
+                    else
+                    {
+                        <button type="button" data-prompt="@(Model.IsArabic ? "اشرح لي أدوار المستخدمين وصلاحياتهم في Blood Bridge." : "Explain Blood Bridge user roles and permissions.")"><i class="bi bi-shield-lock"></i><span>@T("Roles & permissions")</span></button>
+                        <button type="button" data-prompt="@(Model.IsArabic ? "إيه أهم المعلومات اللي أقدر أتابعها في النظام؟" : "What key information can I monitor in the system?")"><i class="bi bi-graph-up"></i><span>@T("System overview")</span></button>
+                    }
+                </div>
+            </div>
+            <div class="bb-chat-messages" id="bbChatMessages" aria-live="polite"></div>
+        </div>
+        <div class="bb-chat-composer-wrap">
+            <form class="bb-chat-composer" id="bbChatForm">
+                <textarea id="bbChatInput" rows="1" maxlength="6000" placeholder="@(Model.IsArabic ? "اكتب رسالتك إلى Blood Bridge AI..." : "Message Blood Bridge AI...")" aria-label="@T("Message")"></textarea>
+                <button type="submit" id="bbChatSend" class="bb-send-btn" aria-label="@T("Send message")"><i class="bi bi-arrow-up"></i></button>
+            </form>
+            <div class="bb-chat-disclaimer">@T("AI can make mistakes. Verify important medical information with a qualified healthcare professional.")</div>
+        </div>
+    </section>
+</div>
+@section Scripts {
+    <script>
+        window.BBChatConfig = {
+            conversationsUrl: '@Url.Action("Conversations", "Chat")',
+            newConversationUrl: '@Url.Action("NewConversation", "Chat")',
+            historyUrl: '@Url.Action("History", "Chat", new { id = 0 })',
+            sendUrl: '@Url.Action("Send", "Chat")',
+            deleteUrl: '@Url.Action("DeleteConversation", "Chat", new { id = 0 })',
+            strings: {
+                newChat: @J("New chat"),
+                noHistory: @J("Your conversations will appear here."),
+                delete: @J("Delete conversation"),
+                confirmDelete: @J("Delete this conversation and its messages?"),
+                sending: @J("Thinking…"),
+                error: @J("Sorry, I couldn't connect. Please try again."),
+                deleted: @J("Conversation deleted")
+            }
+        };
+    </script>
+    <script src="~/js/chat.js" asp-append-version="true"></script>
+}

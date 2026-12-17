@@ -1,0 +1,15 @@
+# Visual Studio & .NET Build Files
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.cache
+
+# Secrets & AI/n8n Automation
+appsettings.json
+appsettings.Development.json
+appsettings.Local.json
+AI_ASSISTANT_SETUP.md
+.env
+*.env

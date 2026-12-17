@@ -1,0 +1,68 @@
+/* Blood Bridge AI chat — inherits the site's light/dark palette and typography. */
+.bb-ai-nav{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;border:1px solid color-mix(in srgb,var(--bb-accent) 28%,var(--bb-line));background:var(--bb-accent-soft);color:var(--bb-accent);font-weight:800;text-decoration:none;white-space:nowrap;transition:transform .15s,background .15s}
+.bb-ai-nav:hover{color:var(--bb-accent);background:color-mix(in srgb,var(--bb-accent) 12%,var(--bb-surface));transform:translateY(-1px)}
+.bb-ai-nav i{font-size:1.05rem}
+.bb-chat-page{--chat-role:var(--bb-accent);--chat-role-soft:var(--bb-accent-soft);display:flex;min-height:calc(100vh - 126px);height:calc(100vh - 126px);min-width:0;border:1px solid var(--bb-line);border-radius:18px;overflow:hidden;background:var(--bb-surface);box-shadow:var(--bb-shadow);position:relative}
+.bb-chat-page[data-role="Donor"]{--chat-role:#c00a0a;--chat-role-soft:#fff0f0}
+.bb-chat-page[data-role="BloodBankStaff"]{--chat-role:#087f8c;--chat-role-soft:#e8f7f8}
+.bb-chat-page[data-role="BloodBankManager"]{--chat-role:#3b6fd8;--chat-role-soft:#edf3ff}
+.bb-chat-page[data-role="HospitalAdmin"]{--chat-role:#7a4db3;--chat-role-soft:#f4edfc}
+.bb-chat-page[data-role="Admin"]{--chat-role:#b77912;--chat-role-soft:#fff5df}
+[data-bs-theme="dark"] .bb-chat-page{--chat-role-soft:color-mix(in srgb,var(--chat-role) 16%,var(--bb-surface))}
+.bb-chat-history{width:280px;flex:0 0 280px;display:flex;flex-direction:column;background:var(--bb-surface-2);border-inline-end:1px solid var(--bb-line);padding:16px 12px;min-width:0}
+.bb-chat-history-head{display:flex;flex-direction:column;gap:14px;padding:2px 4px 18px}
+.bb-chat-brand-mini{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--bb-ink);font-size:.94rem}
+.bb-chat-brand-mini img{width:30px;height:30px;object-fit:contain}
+.bb-chat-brand-mini small{color:var(--chat-role);font-size:.7rem;font-weight:900;margin-inline-start:3px}
+.bb-new-chat{display:flex;justify-content:center;align-items:center;gap:8px;border-radius:11px;padding:10px;font-weight:800}
+.bb-chat-page[data-role="BloodBankStaff"] .bb-new-chat,.bb-chat-page[data-role="BloodBankManager"] .bb-new-chat,.bb-chat-page[data-role="HospitalAdmin"] .bb-new-chat,.bb-chat-page[data-role="Admin"] .bb-new-chat{background:var(--chat-role);border-color:var(--chat-role);color:#fff}
+.bb-history-label{font-size:.72rem;color:var(--bb-muted);font-weight:800;padding:0 8px 9px}
+.bb-history-list{display:flex;flex-direction:column;gap:4px;overflow-y:auto;min-height:0;flex:1}
+.bb-history-loading{font-size:.8rem;color:var(--bb-muted);padding:12px 8px}
+.bb-history-item{display:flex;align-items:center;gap:4px;border-radius:10px;padding:4px;background:transparent;border:1px solid transparent}
+.bb-history-item.active{background:var(--bb-surface);border-color:var(--bb-line)}
+.bb-history-open{display:flex;align-items:center;gap:9px;flex:1;min-width:0;border:0;background:transparent;color:var(--bb-ink);text-align:start;padding:8px 7px;border-radius:7px;font-size:.82rem}
+.bb-history-open i{color:var(--bb-muted);flex:none}
+.bb-history-open span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bb-history-delete{border:0;background:transparent;color:var(--bb-muted);border-radius:7px;width:29px;height:29px;display:grid;place-items:center;opacity:.55;flex:none}
+.bb-history-item:hover .bb-history-delete,.bb-history-delete:focus{opacity:1;color:var(--bb-accent);background:var(--bb-accent-soft)}
+.bb-chat-history-foot{border-top:1px solid var(--bb-line);padding:13px 6px 0;margin-top:12px;color:var(--bb-muted);font-size:.72rem;display:flex;gap:7px;align-items:center}
+.bb-chat-history-foot i{color:var(--chat-role)}
+.bb-chat-main{display:flex;flex-direction:column;flex:1;min-width:0;position:relative}
+.bb-chat-mobile-head{display:none;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--bb-line);gap:10px}
+.bb-chat-mobile-head>div{display:flex;flex-direction:column;text-align:center;line-height:1.2}
+.bb-chat-mobile-head small{color:var(--bb-muted);font-size:.7rem;margin-top:3px}
+.bb-chat-mobile-head .btn{border:1px solid var(--bb-line);color:var(--bb-ink);background:var(--bb-surface-2)}
+.bb-chat-scroll{overflow-y:auto;flex:1;min-height:0;scroll-behavior:smooth}
+.bb-chat-welcome{max-width:790px;margin:0 auto;padding:clamp(30px,7vh,78px) 24px 30px;text-align:center}
+.bb-chat-welcome-logo{display:flex;justify-content:center;margin-bottom:18px}
+.bb-chat-welcome-logo img{max-width:190px;max-height:60px;object-fit:contain}
+.bb-ai-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:var(--chat-role-soft);color:var(--chat-role);font-size:.75rem;font-weight:800}
+.bb-chat-welcome h1{font-size:clamp(1.55rem,3vw,2.25rem);font-weight:800;letter-spacing:-.035em;margin:18px 0 10px;color:var(--bb-ink)}
+.bb-chat-welcome p{max-width:570px;margin:0 auto;color:var(--bb-muted);line-height:1.8}
+.bb-chat-suggestions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+.bb-chat-suggestions button{display:flex;align-items:center;gap:10px;padding:12px 15px;border-radius:13px;background:var(--bb-surface);border:1px solid var(--bb-line);color:var(--bb-ink);font-weight:700;font-size:.82rem;box-shadow:0 3px 12px rgba(20,30,50,.035);transition:border-color .15s,transform .15s}
+.bb-chat-suggestions button:hover{border-color:var(--chat-role);transform:translateY(-2px)}
+.bb-chat-suggestions i{color:var(--chat-role);font-size:1.1rem}
+.bb-chat-messages{max-width:850px;margin:0 auto;padding:0 24px 25px;display:flex;flex-direction:column;gap:20px;width:100%}
+.bb-chat-message{display:flex;gap:12px;align-items:flex-start;animation:bbChatFade .18s ease-out}
+.bb-chat-message.user{justify-content:flex-end}
+.bb-chat-avatar{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--chat-role-soft);color:var(--chat-role);font-size:1rem}
+.bb-chat-message.user .bb-chat-avatar{order:2;background:var(--bb-neutral-soft);color:var(--bb-neutral)}
+.bb-chat-bubble{max-width:min(82%,700px);padding:13px 16px;border-radius:15px;background:var(--bb-surface-2);border:1px solid var(--bb-line);color:var(--bb-ink);font-size:.92rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.bb-chat-message.user .bb-chat-bubble{background:var(--chat-role-soft);border-color:color-mix(in srgb,var(--chat-role) 17%,var(--bb-line));border-start-end-radius:5px}
+.bb-chat-message.assistant .bb-chat-bubble{border-start-start-radius:5px}
+.bb-chat-bubble.pending{color:var(--bb-muted)}
+.bb-chat-bubble.error{color:var(--bb-accent);background:var(--bb-accent-soft)}
+.bb-chat-composer-wrap{padding:14px 22px 12px;border-top:1px solid color-mix(in srgb,var(--bb-line) 60%,transparent);background:var(--bb-surface)}
+.bb-chat-composer{max-width:850px;margin:0 auto;display:flex;align-items:flex-end;gap:10px;padding:10px 10px 10px 16px;border:1px solid var(--bb-line);border-radius:18px;background:var(--bb-surface);box-shadow:0 5px 20px rgba(15,25,40,.06);transition:border-color .15s,box-shadow .15s}
+.bb-chat-composer:focus-within{border-color:color-mix(in srgb,var(--chat-role) 50%,var(--bb-line));box-shadow:0 0 0 3px color-mix(in srgb,var(--chat-role) 10%,transparent)}
+.bb-chat-composer textarea{border:0;outline:0;resize:none;max-height:170px;min-height:27px;flex:1;background:transparent;color:var(--bb-ink);font:inherit;line-height:1.65;padding:2px 0}
+.bb-chat-composer textarea::placeholder{color:var(--bb-muted)}
+.bb-send-btn{width:38px;height:38px;border:0;border-radius:12px;background:var(--chat-role);color:#fff;display:grid;place-items:center;font-size:1.2rem;flex:none;transition:opacity .15s,transform .15s}
+.bb-send-btn:hover{transform:translateY(-1px);opacity:.9}
+.bb-send-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.bb-chat-disclaimer{text-align:center;color:var(--bb-muted);font-size:.68rem;margin:9px auto 0;max-width:850px}
+@keyframes bbChatFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:1100px){.bb-chat-history{width:245px;flex-basis:245px}.bb-chat-page{height:calc(100vh - 112px);min-height:560px}}
+@media(max-width:767.98px){.bb-ai-nav{padding:8px 10px}.bb-ai-nav span{display:none}.bb-chat-page{height:calc(100vh - 145px);min-height:480px;border-radius:13px}.bb-chat-history{position:absolute;inset-block:0;inset-inline-start:0;z-index:5;width:min(82%,300px);transform:translateX(-105%);transition:transform .2s;box-shadow:0 10px 35px rgba(0,0,0,.14)}[dir="rtl"] .bb-chat-history{transform:translateX(105%)}.bb-chat-page.history-open .bb-chat-history{transform:translateX(0)}.bb-chat-page.history-open::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28);z-index:4}.bb-chat-mobile-head{display:flex}.bb-chat-welcome{padding:35px 15px 20px}.bb-chat-welcome-logo img{max-width:155px;max-height:48px}.bb-chat-welcome h1{font-size:1.5rem}.bb-chat-suggestions{gap:7px;margin-top:20px}.bb-chat-suggestions button{padding:10px 11px;font-size:.75rem}.bb-chat-messages{padding:0 14px 20px;gap:15px}.bb-chat-bubble{max-width:88%;font-size:.88rem;padding:11px 13px}.bb-chat-composer-wrap{padding:10px 10px 8px}.bb-chat-composer{padding:8px 8px 8px 12px;border-radius:15px}.bb-chat-disclaimer{font-size:.62rem;line-height:1.5}.bb-chat-avatar{width:28px;height:28px;border-radius:9px}}
